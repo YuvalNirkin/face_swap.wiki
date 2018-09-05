@@ -1,4 +1,3 @@
-# Ubuntu Installation Guide
 This is a CPU-only installation guide for Ubuntu 16.04 (other versions were not tested but should work as well).
 
 ## Dependencies
