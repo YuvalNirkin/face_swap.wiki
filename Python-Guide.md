@@ -42,3 +42,59 @@ fs.process(fd1)
 fs.process(fd2)
 result_img = fs.swap(fd1, fd2)
 ```
+
+Processing parameters:
+```Python
+fd1.enable_seg = True    # Enable \ Disable segmentation
+
+# Limit processing resolution. This is particularity important for high resolution images (500 is recommended).
+fd1.max_bbox_res = 500
+
+fs.process(fd1)
+```
+
+Using an external segmentation:
+```Python
+fd1.seg = external_seg    # Single channel numpy image (0 for background pixels and 255 for face pixels)
+fs.process(fd1)
+```
+
+Caching processed images:
+This is will save processing time if the same images are used repeatedly.
+```Python
+fd = fspy.FaceData()
+fspy.read_face_data('data/images/brad_pitt_01.jpg', fd)    # Will read cache file 'data/images/brad_pitt_01.fs' if exists
+overwrite = False
+fspy.write_face_data('data/images/brad_pitt_01.fs', fd, overwrite)
+```
+
+Accessing intermediate processing data:
+```Python
+fd.img                           # Input image
+fd.seg                           # Input segmentation or calculated segmentation
+
+fd.scaled_img                    # Scaled image according to the max_bbox_res parameter
+fd.scaled_seg                    # Scaled segmentation according to the max_bbox_res parameter
+fd.cropped_img                   # Image cropped around the face
+fd.cropped_seg                   # Segmentation cropped around the face
+fd.scaled_landmarks              # Scaled landmarks corresponding to the scaled_img
+fd.cropped_landmarks             # Cropped landmarks corresponding to the cropped_img
+fd.bbox                          # Face bounding box on the original image (img)
+fd.scaled_bbox                   # Face bounding box on the scaled image (scaled_img)
+fd.shape_coefficients            # 3DMM shape coefficients [99X1]
+fd.tex_coefficients              # 3DMM texture coefficients [99X1]
+fd.expr_coefficients             # 3DMM expression coefficients [29X1]
+fd.vecR                          # Face euler angles
+fd.vecT                          # Face translation
+fd.K                             # Face camera matrix
+
+fd.shape_coefficients_flipped    # Flipped 3DMM shape coefficients [99X1]
+fd.tex_coefficients_flipped      # Flipped 3DMM texture coefficients [99X1]
+fd.expr_coefficients_flipped     # Flipped 3DMM expression coefficients [29X1]
+fd.vecR_flipped                  # Flipped face euler angles
+fd.vecT_flipped                  # Flipped face translation
+
+# Processing parameters
+fd.enable_seg                    # Toggle segmentation
+fd.max_bbox_res                  # limit processing resolution
+```
