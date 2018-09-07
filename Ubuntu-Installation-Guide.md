@@ -78,7 +78,7 @@ sudo make install
 Skip this if you don't intend to use the Python interface.
 ```Bash
 wget https://repo.anaconda.com/archive/Anaconda2-5.2.0-Linux-x86_64.sh
-bash Anaconda3-5.2.0-Linux-x86_64.sh
+bash Anaconda2-5.2.0-Linux-x86_64.sh
 ```
 Note: The Python interface was only tested with Python 2.7.
 
