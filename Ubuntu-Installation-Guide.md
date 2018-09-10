@@ -10,6 +10,7 @@ cd boost_1_65_1
 ./bootstrap.sh
 sudo ./b2 install -j 4
 ```
+Note: Boost version must be 1.65.1 or newer for the python binding.
 ### OpenBLAS
 ```Bash
 git clone https://github.com/xianyi/OpenBLAS
@@ -76,7 +77,7 @@ cd caffe
 git checkout 1.0
 mkdir build
 cd build
-cmake -DCPU_ONLY=ON -DBUILD_python=OFF -DBUILD_python_layer=OFF ..
+cmake -DCPU_ONLY=ON -DBUILD_python=OFF -DBUILD_python_layer=OFF -DCMAKE_INSTALL_PREFIX=/usr/local ..
 cmake -DBLAS=Open -DUSE_OPENMP=ON ..
 make all -j8
 make test
@@ -98,12 +99,22 @@ git clone https://github.com/YuvalNirkin/face_swap
 cd face_swap
 mkdir build
 cd build
-cmake -DWITH_BOOST_STATIC=OFF -DBUILD_INTERFACE_PYTHON=ON -DBUILD_SHARED_LIBS=ON -DBUILD_APPS=ON -DBUILD_TESTS=OFF cmake -DCMAKE_INSTALL_PREFIX=~/installations/face_swap -DCMAKE_BUILD_TYPE=Release ..
+cmake -DWITH_BOOST_STATIC=OFF -DBUILD_INTERFACE_PYTHON=ON -DBUILD_SHARED_LIBS=OFF -DBUILD_APPS=ON -DBUILD_TESTS=OFF cmake -DCMAKE_INSTALL_PREFIX=~/installations/face_swap -DCMAKE_BUILD_TYPE=Release ..
 make -j8
 sudo make install
 ```
 - Set -DBUILD_INTERFACE_PYTHON=OFF if you don't require Python binding.
 - Use -DCMAKE_INSTALL_PREFIX="path" to change the installation path
+
+Add the following line to the end of ~/.profile:
+```Bash
+export PYTHONPATH=$PYTHONPATH:~/installations/face_swap/interfaces/python
+```
+
+Make the changes available for the current shell session:
+```Bash
+source ~/.profile
+```
 
 Now download the required models to "data" in the installation directory:
 ```Bash
