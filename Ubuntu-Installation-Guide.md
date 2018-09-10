@@ -1,6 +1,15 @@
 This is a CPU-only installation guide for Ubuntu 16.04 (other versions were not tested but should work as well).
 
 ## Dependencies
+### Boost
+```Bash
+wget https://dl.bintray.com/boostorg/release/1.65.1/source/boost_1_65_1.tar.gz
+tar -xzf boost_1_65_1.tar.gz
+rm boost_1_65_1.tar.gz
+cd boost_1_65_1
+./bootstrap.sh
+sudo ./b2 install -j 4
+```
 ### OpenBLAS
 ```Bash
 git clone https://github.com/xianyi/OpenBLAS
@@ -79,6 +88,7 @@ Skip this if you don't intend to use the Python interface.
 ```Bash
 wget https://repo.anaconda.com/archive/Anaconda2-5.2.0-Linux-x86_64.sh
 bash Anaconda2-5.2.0-Linux-x86_64.sh
+rm Anaconda2-5.2.0-Linux-x86_64.sh
 ```
 Note: The Python interface was only tested with Python 2.7.
 
