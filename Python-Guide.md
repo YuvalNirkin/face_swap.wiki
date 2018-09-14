@@ -47,7 +47,7 @@ Processing parameters:
 ```Python
 fd1.enable_seg = True    # Enable \ Disable segmentation
 
-# Limit processing resolution. This is particularity important for high resolution images (500 is recommended).
+# Limit processing resolution. This is particularly important for high resolution images (500 is recommended).
 fd1.max_bbox_res = 500
 
 fs.process(fd1)
@@ -96,5 +96,5 @@ fd.vecT_flipped                  # Flipped face translation
 
 # Processing parameters
 fd.enable_seg                    # Toggle segmentation
-fd.max_bbox_res                  # limit processing resolution
+fd.max_bbox_res                  # Limit processing resolution
 ```
