@@ -120,14 +120,13 @@ Now download the required models to "data" in the installation directory:
 ```Bash
 cd ~/installations/face_swap/data
 wget http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2
-tar xvjf file.tar.bz2
+bzip2 -d shape_predictor_68_face_landmarks.dat.bz2
 wget https://github.com/YuvalNirkin/face_swap/releases/download/0.9/3dmm_cnn_resnet_101.zip
 unzip 3dmm_cnn_resnet_101.zip
 wget https://github.com/YuvalNirkin/face_segmentation/releases/download/1.0/face_seg_fcn8s.zip
 unzip face_seg_fcn8s.zip
 wget https://github.com/YuvalNirkin/face_segmentation/releases/download/1.1/face_seg_fcn8s_300_no_aug.zip
 unzip face_seg_fcn8s_300_no_aug.zip
-rm shape_predictor_68_face_landmarks.dat.bz2
 rm *.zip
 ```
 
